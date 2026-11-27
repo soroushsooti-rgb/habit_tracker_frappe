@@ -1,0 +1,57 @@
+{
+  "doctype": "DocType",
+  "name": "Tracker Habit",
+  "module": "Habit Tracker",
+  "custom": 0,
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "field_order": [
+    "title",
+    "frequency",
+    "reminder_time",
+    "day_of_week",
+    "day_of_month"
+  ],
+  "fields": [
+    {
+      "fieldname": "title",
+      "fieldtype": "Data",
+      "label": "Title",
+      "reqd": 1
+    },
+    {
+      "fieldname": "frequency",
+      "fieldtype": "Select",
+      "label": "Frequency",
+      "options": "DAILY\nWEEKLY\nMONTHLY",
+      "reqd": 1,
+      "default": "DAILY"
+    },
+    {
+      "fieldname": "reminder_time",
+      "fieldtype": "Time",
+      "label": "Reminder Time"
+    },
+    {
+      "fieldname": "day_of_week",
+      "fieldtype": "Select",
+      "label": "Day Of Week",
+      "options": "\n0\n1\n2\n3\n4\n5\n6"
+    },
+    {
+      "fieldname": "day_of_month",
+      "fieldtype": "Int",
+      "label": "Day Of Month"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ],
+  "title_field": "title"
+}

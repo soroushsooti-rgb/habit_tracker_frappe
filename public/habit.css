@@ -1,0 +1,187 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: clamp(12px, 4vw, 32px);
+  font-family: system-ui, sans-serif;
+  background: #fef3e2;
+  color: #2a1a0e;
+}
+
+#app {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input:not([type="checkbox"]),
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #d6c2ad;
+  border-radius: 5px;
+  background: #fffaf4;
+  color: #2a1a0e;
+}
+
+button {
+  padding: 8px 12px;
+  border: 1px solid #d6c2ad;
+  border-radius: 5px;
+  background: #fef3e2;
+  color: #2a1a0e;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+#logout_button {
+  margin-bottom: 16px;
+}
+
+.habit-form,
+.habit-list {
+  max-width: 900px;
+  margin: 0 0 16px;
+  border-radius: 8px;
+  padding: 16px;
+  background: #2a1a0e;
+  color: #fff;
+}
+
+.habit-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.habit-form > div,
+.habit-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.habit-form .habit-error {
+  grid-column: 1 / -1;
+}
+
+#habit-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#habit-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #493121;
+  border-radius: 5px;
+}
+
+#habit-list label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.habit-error,
+.logout-error {
+  margin: 8px 0;
+}
+
+.habit-error {
+  color: #ffb8b8;
+}
+
+.logout-error {
+  color: #9f2020;
+}
+
+.delete-dialog {
+  box-sizing: border-box;
+  width: min(340px, calc(100% - 32px));
+  padding: 20px;
+  border: 1px solid #d6c2ad;
+  border-radius: 8px;
+  color: #2a1a0e;
+  background: #fef3e2;
+}
+
+.delete-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.delete-dialog p {
+  margin: 0 0 10px;
+}
+
+.delete-habit-name {
+  overflow-wrap: anywhere;
+  font-weight: bold;
+}
+
+.delete-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.delete-actions button {
+  padding: 4px 12px;
+}
+
+.auth-forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.auth-forms form {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 8px;
+  background: #2a1a0e;
+  color: #fff;
+}
+
+.auth-forms h3 {
+  margin: 0 0 4px;
+}
+
+@media (max-width: 620px) {
+  .auth-forms,
+  .habit-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.auth-error {
+  margin: 8px 0;
+  color: #ffb8b8;
+}
+
+.auth-forms a {
+  color: white;
+}
+
+[v-cloak] {
+  display: none;
+}

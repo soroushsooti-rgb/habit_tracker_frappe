@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="frappe-csrf-token" content="{{ csrf_token | e }}">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="/api/method/habit_tracker.assets.get?name=habit.css">
+</head>
+<body>
+    <main id="app" v-cloak>
+        <div>
+          <button id="logout_button" type="button" @click="logout" :disabled="logoutPending">Logout</button>
+          <p v-if="logoutError" class="logout-error" role="alert" dir="rtl">[[ logoutError ]]</p>
+        </div>
+
+        <form id="habit-form" class="habit-form" novalidate @submit.prevent="createHabit">
+          <input v-model="form.name" id="habit-name" name="name" type="text" placeholder="Habit name" aria-label="Habit name" required>
+          <div>
+            <select v-model="form.frequency" id="habit-freq" name="frequency" aria-label="Frequency">
+              <option value="DAILY">Daily</option>
+              <option value="WEEKLY">Weekly</option>
+              <option value="MONTHLY">Monthly</option>
+            </select>
+
+            <div v-if="form.frequency === 'DAILY'">
+              <label>
+                Reminder:
+                <input v-model="form.reminderTime" id="habit-reminder" name="reminder_time" type="time" required>
+              </label>
+            </div>
+
+            <div v-else-if="form.frequency === 'WEEKLY'" id="weekly-fields">
+              <label>
+                Day of week:
+                <select v-model.number="form.dayOfWeek" id="habit-day-week" name="day_of_week">
+                  <option value="5">Saturday</option>
+                  <option value="6">Sunday</option>
+                  <option value="0">Monday</option>
+                  <option value="1">Tuesday</option>
+                  <option value="2">Wednesday</option>
+                  <option value="3">Thursday</option>
+                  <option value="4">Friday</option>
+                </select>
+              </label>
+            </div>
+
+            <div v-else-if="form.frequency === 'MONTHLY'" id="monthly-fields">
+              <label>
+                Day of month:
+                <input v-model.number="form.dayOfMonth" id="habit-day-month" name="day_of_month" type="number" min="1" max="31" required>
+              </label>
+            </div>
+          </div>
+
+          <button id="create_habit_button" type="submit" :disabled="createPending || loadingHabits">
+            [[ createPending ? 'Creating…' : 'Create habit' ]]
+          </button>
+          <p v-if="formError" class="habit-error" role="alert" dir="rtl">[[ formError ]]</p>
+        </form>
+
+        <div class="habit-list">
+          <p v-if="loadingHabits" role="status" dir="rtl">در حال دریافت عادت‌ها…</p>
+          <p v-if="habitLoadError" class="habit-error" role="alert" dir="rtl">[[ habitLoadError ]]</p>
+          <button v-if="habitLoadError" type="button" :disabled="createPending || deletePending" @click="loadHabits()">دریافت دوبارهٔ عادت‌ها</button>
+
+
+          <p v-if="listError" class="habit-error" role="alert" dir="rtl">[[ listError ]]</p>
+
+          <p v-if="checksReady && habits.length === 0">No habits yet.</p>
+          <ul id="habit-list">
+            <li v-for="habit in habits" :key="habit.name">
+              <label>
+                <input
+                  type="checkbox"
+                  :checked="isChecked(habit.name)"
+                  :disabled="!checksReady || pendingChecks[habit.name]"
+                  @change="toggleCheck(habit.name, $event.target.checked)"
+                >
+                [[ habit.title ]]
+              </label>
+              <button type="button" @click="askToDelete(habit)" :disabled="deletePending || loadingHabits || pendingChecks[habit.name]">Delete</button>
+            </li>
+          </ul>
+        </div>
+        <dialog ref="deleteDialog" class="delete-dialog" dir="rtl" aria-labelledby="delete-question" @close="habitToDelete = null">
+          <p id="delete-question">آیا از پاک کردن این عادت مطمئن هستید؟</p>
+          <p v-if="habitToDelete" class="delete-habit-name">[[ habitToDelete.title ]]</p>
+          <div class="delete-actions">
+            <button type="button" autofocus @click="$refs.deleteDialog.close()">خیر</button>
+            <button type="button" @click="confirmDelete">بله</button>
+          </div>
+        </dialog>
+    </main>
+    <script src="/api/method/habit_tracker.assets.get?name=vue.global.prod.js"></script>
+    <script src="/api/method/habit_tracker.assets.get?name=habit-api.js"></script>
+    <script src="/api/method/habit_tracker.assets.get?name=habit-tracker.js"></script>
+</body>
+</html>

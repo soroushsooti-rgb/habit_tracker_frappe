@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="frappe-csrf-token" content="{{ csrf_token | e }}">
+    <title>Sign in | Habit Tracker</title>
+    <link rel="stylesheet" href="/api/method/habit_tracker.assets.get?name=habit.css">
+</head>
+<body>
+    <main id="app" v-cloak>
+        <div class="auth-forms">
+          <form novalidate @submit.prevent="login">
+            <h3>Login</h3>
+            <input v-model="loginUsername" id="user" type="text" placeholder="Email or username" aria-label="Email or username" autocomplete="username" required>
+            <input v-model="loginPassword" id="password" type="password" placeholder="password" aria-label="Password" autocomplete="current-password" required>
+            <button id="login_button" type="submit" :disabled="loginPending">Login</button>
+            <p v-if="loginError" class="auth-error" role="alert" dir="rtl">[[ loginError ]]</p>
+            <a v-if="needsFrappeLogin" href="/login?redirect-to=/habit-tracker">ادامهٔ ورود در Frappe</a>
+          </form>
+
+          <form novalidate @submit.prevent="register">
+            <h3>Register</h3>
+            <input v-model="registerUsername" id="register_user" type="text" placeholder="username" aria-label="Username" autocomplete="username" required>
+            <input v-model="registerEmail" id="register_email" type="email" placeholder="email" aria-label="Email" autocomplete="email" required>
+            <input v-model="registerPassword" id="register_password" type="password" placeholder="password" aria-label="Password" autocomplete="new-password" required>
+            <button id="register_button" type="submit" :disabled="registerPending">Register</button>
+            <p v-if="registerError" class="auth-error" role="alert" dir="rtl">[[ registerError ]]</p>
+            <p v-if="registerMessage" role="status" dir="rtl">[[ registerMessage ]]</p>
+          </form>
+        </div>
+    </main>
+    <script src="/api/method/habit_tracker.assets.get?name=vue.global.prod.js"></script>
+    <script src="/api/method/habit_tracker.assets.get?name=habit-api.js"></script>
+    <script src="/api/method/habit_tracker.assets.get?name=habit-login.js"></script>
+</body>
+</html>

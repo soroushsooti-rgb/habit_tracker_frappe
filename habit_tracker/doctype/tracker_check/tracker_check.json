@@ -1,0 +1,44 @@
+{
+  "doctype": "DocType",
+  "name": "Tracker Check",
+  "module": "Habit Tracker",
+  "custom": 0,
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "field_order": [
+    "habit",
+    "checked_date",
+    "check_key"
+  ],
+  "fields": [
+    {
+      "fieldname": "habit",
+      "fieldtype": "Link",
+      "label": "Habit",
+      "options": "Tracker Habit",
+      "reqd": 1
+    },
+    {
+      "fieldname": "checked_date",
+      "fieldtype": "Date",
+      "label": "Checked Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "check_key",
+      "fieldtype": "Data",
+      "label": "Check Key",
+      "unique": 1,
+      "hidden": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ]
+}
